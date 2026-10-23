@@ -279,6 +279,25 @@ table {
     margin: 0 auto;
 }
 
+.site-header .site-title-wrapper {
+    gap: 10px;
+}
+
+.site-header .site-title-rss,
+.site-header .site-title-search {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header .site-title-search {
+    border: 0;
+    font: inherit;
+    color: #FFF;
+    cursor: pointer;
+}
+
 .site-title {
     float: none;
     font-size: 14px;
@@ -290,9 +309,11 @@ table {
         float: none;
         display: flex;
         align-items: center;
+        box-sizing: border-box;
+        min-height: 32px;
         background: $primary;
         color: #FEFEFE;
-        padding: 5px 10px 6px;
+        padding: 0 12px;
 
         &:hover { background: $secondary; }
     }
@@ -319,20 +340,6 @@ table {
     a:hover { color: #424242; }
 }
 
-button.site-nav-search {
-    background: none;
-    border: 0;
-    padding: 0;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    color: $primary;
-    text-transform: uppercase;
-    cursor: pointer;
-
-    &:hover { color: #424242; }
-}
-
 .post-comments {
     margin-top: 48px;
     clear: both;
@@ -341,8 +348,8 @@ button.site-nav-search {
 .button-square .icon,
 .button-jump-top .icon {
     display: block;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
 }
 
 /* ============================================================ */

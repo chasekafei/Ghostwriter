@@ -268,6 +268,27 @@ table {
   width: fit-content;
   margin: 0 auto; }
 
+.site-header .site-title-wrapper {
+  gap: 10px; }
+
+.site-header .site-title-rss,
+.site-header .site-title-search {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0; }
+
+.site-header .site-title-search {
+  border: 0;
+  font: inherit;
+  color: #FFF;
+  cursor: pointer; }
+
+.site-header .site-title-rss .icon,
+.site-header .site-title-search .icon {
+  width: 16px;
+  height: 16px; }
+
 .site-title {
   float: none;
   font-size: 14px;
@@ -279,9 +300,11 @@ table {
     float: none;
     display: flex;
     align-items: center;
+    box-sizing: border-box;
+    min-height: 32px;
     background: var(--ghost-accent-color, #F03838);
     color: #FEFEFE;
-    padding: 5px 10px 6px; }
+    padding: 0 12px; }
     .site-title a:hover {
       background: #303030; }
 
@@ -301,20 +324,8 @@ table {
   font-weight: 700;
   margin: 0 10px;
   vertical-align: middle; }
-.site-nav-item a:hover,
-.site-nav-search:hover {
+.site-nav-item a:hover {
     color: #424242; }
-
-button.site-nav-search {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ghost-accent-color, #F03838);
-  text-transform: uppercase;
-  cursor: pointer; }
 
 .post-comments {
   margin-top: 48px;
@@ -323,8 +334,8 @@ button.site-nav-search {
 .button-square .icon,
 .button-jump-top .icon {
   display: block;
-  width: 14px;
-  height: 14px; }
+  width: 16px;
+  height: 16px; }
 
 /* ============================================================ */
 /* Post */
