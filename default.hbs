@@ -4,12 +4,31 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#FEFEFE" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1B1D20" media="(prefers-color-scheme: dark)">
 
     <link rel="stylesheet" type="text/css" href="{{asset "css/normalize.css"}}">
 
     <title>{{meta_title}}</title>
 
     {{ghost_head}}
+
+    <script>
+        (function () {
+            var node = document.querySelector('script[data-styles]');
+            var href = node && node.getAttribute('data-styles');
+            if (!href) {
+                return;
+            }
+            var link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'style';
+            link.href = href;
+            link.fetchPriority = 'high';
+            document.head.appendChild(link);
+        })();
+    </script>
 
     <link rel="stylesheet" type="text/css" href="{{asset "css/style.css"}}">
     <link rel="stylesheet" type="text/css" href="{{asset "css/sidebar.css"}}">

@@ -101,6 +101,95 @@
         }
     });
 
+    function paintSearch(frame) {
+        if (!frame || !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return true;
+        }
+        var doc;
+        try {
+            doc = frame.contentDocument;
+        } catch (error) {
+            return false;
+        }
+        if (!doc || !doc.head) {
+            return false;
+        }
+        if (!doc.getElementById('gw-search-scheme')) {
+            var style = doc.createElement('style');
+            style.id = 'gw-search-scheme';
+            style.textContent = 'html{color-scheme:dark;background:transparent}[role="dialog"]{color-scheme:light;color:#15171a}[role="dialog"] input,[role="dialog"] textarea{color-scheme:light;color:#15171a}';
+            doc.head.appendChild(style);
+        }
+        return true;
+    }
+
+    function watchSearch(node) {
+        var timer = 0;
+        var seenFrame = false;
+
+        function ready(frame) {
+            if (!frame) {
+                return false;
+            }
+            try {
+                return !!(frame.contentDocument && frame.contentDocument.querySelector('[role="dialog"]'));
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function sync() {
+            var frame = node.querySelector('iframe');
+            if (!frame) {
+                node.classList.remove('is-ready');
+                if (seenFrame) {
+                    document.documentElement.classList.remove('is-search-pending');
+                    seenFrame = false;
+                }
+                if (timer) {
+                    window.clearInterval(timer);
+                    timer = 0;
+                }
+                return;
+            }
+            seenFrame = true;
+            var open = ready(frame) && paintSearch(frame);
+            node.classList.toggle('is-ready', open);
+            document.documentElement.classList.toggle('is-search-pending', !open);
+            if (!timer) {
+                timer = window.setInterval(sync, 16);
+            }
+        }
+
+        new MutationObserver(sync).observe(node, {childList: true, subtree: true});
+        sync();
+    }
+
+    function attachSearch() {
+        var node = document.getElementById('sodo-search-root');
+        if (!node || node.dataset.searchReady) {
+            return;
+        }
+        node.dataset.searchReady = '1';
+        watchSearch(node);
+    }
+
+    attachSearch();
+    new MutationObserver(attachSearch).observe(document.body, {childList: true});
+
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('[data-ghost-search]')) {
+            return;
+        }
+        document.documentElement.classList.add('is-search-pending');
+        window.setTimeout(function () {
+            var root = document.getElementById('sodo-search-root');
+            if (!root || !root.querySelector('iframe')) {
+                document.documentElement.classList.remove('is-search-pending');
+            }
+        }, 1500);
+    });
+
     if (!toggle) {
         return;
     }

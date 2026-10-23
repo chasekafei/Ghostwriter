@@ -87,11 +87,13 @@
     <div class="post-comments">
         <div id="remark42">评论加载中...</div>
         <script>
+            var remarkDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
             var remark_config = {
                 host: "{{@custom.remark42_host}}",
                 site_id: "{{@custom.remark42_site_id}}",
                 url: "{{url absolute="true"}}",
                 locale: "zh",
+                theme: remarkDark ? "dark" : "light",
                 simple_view: {{#if @custom.remark42_simple_view}}true{{else}}false{{/if}},
                 no_footer: true,
                 custom_properties: {
@@ -99,15 +101,20 @@
                     "--primary-color": "240, 56, 56",
                     "--primary-brighter-color": "214, 42, 42",
                     "--primary-darker-color": "176, 32, 32",
-                    "--color5": "#f0f0f0",
-                    "--color4": "#fafafa",
+                    "--color5": remarkDark ? "#2C3036" : "#f0f0f0",
+                    "--color4": remarkDark ? "#1B1D20" : "#fafafa",
                     "--color9": "#F03838",
                     "--color15": "#F03838",
                     "--color29": "#F03838",
                     "--color33": "#d42e2e",
-                    "--line-color": "#e6e6e6"
+                    "--line-color": remarkDark ? "#3C4147" : "#e6e6e6"
                 }
             };
+            window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (event) {
+                if (window.REMARK42 && window.REMARK42.changeTheme) {
+                    window.REMARK42.changeTheme(event.matches ? "dark" : "light");
+                }
+            });
         </script>
         <script>!function(e,n){for(var o=0;o<e.length;o++){var r=n.createElement("script"),d=n.head||n.body;r.type="module",r.async=!0,r.defer=!0,r.src=remark_config.host+"/web/"+e[o]+".mjs",d.appendChild(r)}}(remark_config.components||["embed"],document);</script>
     </div>

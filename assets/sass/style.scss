@@ -12,6 +12,37 @@ $background: #FEFEFE;
 
 html, body { height: 100%; }
 
+html {
+    background: #FEFEFE;
+    color-scheme: light;
+    --gw-accent-hover: color-mix(in srgb, var(--ghost-accent-color, #F03838) 75%, #fff);
+}
+
+#sodo-search-root:not(.is-ready) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+html.is-search-pending::before {
+    content: "";
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1));
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+@media (prefers-color-scheme: dark) {
+    #sodo-search-root iframe {
+        color-scheme: dark;
+        background-color: transparent;
+    }
+}
+
 body {
     background: $background;
     color: #424242;
@@ -242,8 +273,9 @@ table {
     font-weight: 700;
     padding: 10px 12px;
     text-transform: uppercase;
+    transition: background-color 140ms ease, color 140ms ease;
 
-    &:hover { background: $primary; }
+    &:hover { background: var(--gw-accent-hover); }
 }
 
 .button-square {
@@ -257,8 +289,9 @@ table {
     line-height: 1;
     margin: 0 0 0 10px;
     padding: 0 8px;
+    transition: background-color 140ms ease, color 140ms ease;
 
-    &:hover { background: $secondary; }
+    &:hover { background: var(--gw-accent-hover); }
 }
 
 /* ============================================================ */
@@ -314,8 +347,9 @@ table {
         background: $primary;
         color: #FEFEFE;
         padding: 0 12px;
+        transition: background-color 140ms ease, color 140ms ease;
 
-        &:hover { background: $secondary; }
+        &:hover { background: var(--gw-accent-hover); }
     }
 }
 .site-logo {
@@ -440,9 +474,10 @@ html.is-browse #post-index { display: block; }
         padding: 5px 0 4px;
         width: 30px;
         text-align: center;
+        transition: background-color 140ms ease, color 140ms ease;
     }
 
-    a:hover { background: $secondary; }
+    a:hover { background: var(--gw-accent-hover); }
 }
 
 .post-navigation {
@@ -475,6 +510,7 @@ html.is-browse #post-index { display: block; }
     font-size: 14px;
     font-weight: 600;
     padding: 5px 10px 6px;
+    transition: background-color 140ms ease, color 140ms ease;
 }
 
 .newer-posts,
@@ -484,7 +520,7 @@ html.is-browse #post-index { display: block; }
     text-transform: uppercase;
 
     &:hover {
-        background: $secondary;
+        background: var(--gw-accent-hover);
     }
 }
 
@@ -494,7 +530,7 @@ html.is-browse #post-index { display: block; }
 
     &:hover {
         background: transparent;
-        color: $secondary;
+        color: var(--gw-accent-hover);
     }
 }
 
@@ -654,7 +690,7 @@ html.is-browse #post-index { display: block; }
 
     .site-title a:hover,
     .button-square:hover {
-        background: #121212;
+        background: var(--gw-accent-hover);
     }
 }
 
@@ -832,4 +868,135 @@ html.is-browse #post-index { display: block; }
     }
 
     .footer-copyright { padding: 0 10px; }
+}
+
+/* ============================================================ */
+/* Dark mode */
+/* ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+    html {
+        background: #1B1D20;
+        color-scheme: dark;
+    }
+
+    body {
+        background: #1B1D20;
+        color: #D2D5DA;
+    }
+
+    blockquote {
+        border-left-color: #4C5158;
+
+        p { color: #93989F; }
+    }
+
+    code {
+        color: #C4C7CD;
+        background-color: #2A2D31;
+        border-color: #3C4147;
+    }
+
+    pre {
+        background: #24272B;
+        border-color: #3C4147;
+
+        code,
+        tt { color: #C4C7CD; }
+    }
+
+    hr,
+    table tr,
+    .post-date:after,
+    .blog-description:after,
+    .tag-cloud-description:after,
+    .post-stub,
+    .author-profile:after {
+        border-color: #4C5158;
+    }
+
+    table tbody > tr:nth-child(odd) > td,
+    table tbody > tr:nth-child(odd) > th {
+        background-color: #23262A;
+    }
+
+    ::selection,
+    ::-moz-selection {
+        background: #3A4554;
+        color: #E8EAED;
+    }
+
+    .button,
+    .post-stub-tag {
+        background: #35393F;
+        color: #E6E8EB;
+    }
+
+    .site-nav-item a:hover,
+    .post-tags a:hover {
+        color: #E6E8EB;
+    }
+
+    .post-header,
+    .post-list {
+        border-color: #C5C8CE;
+    }
+
+    .post-date,
+    .blog-description,
+    .tag-cloud-description,
+    .post-date a,
+    .blog-description a,
+    .tag-cloud-description a,
+    .post-date strong a,
+    .post-tags,
+    .share,
+    .author-meta,
+    .author-meta a,
+    .post-content figcaption {
+        color: #93989F;
+    }
+
+    .post-stub a {
+        color: #D2D5DA;
+
+        &:hover { background: rgba(240, 56, 56, 0.12); }
+    }
+
+    .footer {
+        background: #121417;
+        color: #A7ACB2;
+
+    .footer-copyright,
+    .footer-copyright a { color: #6D737A; }
+    .footer-copyright a:hover { color: #E6E8EB; }
+
+    .tag-cloud .tag-item {
+        border-color: #3C4147;
+        color: #A7ACB2;
+
+        span {
+            background-color: #35393F;
+            color: #E6E8EB;
+        }
+    }
+
+    .kg-bookmark-card,
+    .kg-bookmark-container,
+    .kg-callout-card,
+    .kg-toggle-card,
+    .kg-file-card,
+    .kg-product-card,
+    .kg-audio-card {
+        background: #23262A;
+        color: #D2D5DA;
+        border-color: #3C4147;
+    }
+
+    .kg-bookmark-description,
+    .kg-bookmark-metadata,
+    .kg-file-card-caption,
+    .kg-product-card-description {
+        color: #93989F;
+    }
 }
